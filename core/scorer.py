@@ -49,7 +49,7 @@ def _branch(reason):
     """Map an eligibility reason string to its trigger branch id (rubric's four branches)."""
     s = (reason or "").lower()
     if "renewal" in s: return "renewal"
-    if "acv" in s: return "acv"
+    if "acv" in s or "annual contract value" in s: return "acv"
     if "urgent" in s: return "urgent"
     if "escalation" in s or ("no" in s and "trigger" in s): return "none"
     return "other"

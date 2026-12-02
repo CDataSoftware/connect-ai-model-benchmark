@@ -1,4 +1,4 @@
-# Model matrix — 56 models, 14 developers.
+# Model matrix — 59 models, 15 developers.
 # NOTE: `provider` below is the API DIALECT the harness speaks (anthropic/openai/google/xai/
 # openai_compat), not the model's developer and not its host. Open-weight models are served by
 # Together.ai but built by Meta / DeepSeek / Alibaba; see the README model table.
@@ -70,9 +70,8 @@ models:
   - { id: gpt-6.2-sol,           provider: openai, tier: frontier,    label: GPT-6.2 Sol,      price_input_per_mtok: 2.00,  price_cached_input_per_mtok: 0.10, price_output_per_mtok: 10.00, reasoning_effort: low }
   # Gemini 3.8 Flash's price is introductory and doubles on 2027-01-01.
   - { id: gemini-3.8-flash,      provider: google, tier: mid,         label: Gemini 3.8 Flash, price_input_per_mtok: 0.75,  price_cached_input_per_mtok: 0.075, price_output_per_mtok: 3.75, thinking_level: low }
-  # Gemini 4 Argon's and Carbon's prices are introductory and rise to $4/Add.20/$20 on 2026-12-01.
-  - { id: gemini-4-argon,        provider: google, tier: frontier,    label: Gemini 4 Argon,   price_input_per_mtok: 2.00,  price_cached_input_per_mtok: 0.10, price_output_per_mtok: 10.00, thinking_level: low }
-  - { id: gemini-4-carbon,       provider: google, tier: frontier,    label: Gemini 4 Carbon,  price_input_per_mtok: 2.00,  price_cached_input_per_mtok: 0.10, price_output_per_mtok: 10.00, thinking_level: low }
+  - { id: gemini-4-argon,        provider: google, tier: frontier,    label: Gemini 4 Argon,   price_input_per_mtok: 4.00,  price_cached_input_per_mtok: 0.20, price_output_per_mtok: 20.00, thinking_level: low }
+  - { id: gemini-4-carbon,       provider: google, tier: frontier,    label: Gemini 4 Carbon,  price_input_per_mtok: 4.00,  price_cached_input_per_mtok: 0.20, price_output_per_mtok: 20.00, thinking_level: low }
   - { id: gemini-4-neon,         provider: google, tier: frontier,    label: Gemini 4 Neon,    price_input_per_mtok: 3.00,  price_cached_input_per_mtok: 0.15, price_output_per_mtok: 15.00, thinking_level: low }
   - { id: gemini-4-hydrogen,     provider: google, tier: mid,         label: Gemini 4 Hydrogen, price_input_per_mtok: 1.50, price_cached_input_per_mtok: 0.075, price_output_per_mtok: 7.50, thinking_level: low }
   - { id: gemini-3.5-flash-lite, provider: google, tier: economy,     label: Gemini 3.5 Flash-Lite, price_input_per_mtok: 0.30, price_cached_input_per_mtok: 0.03, price_output_per_mtok: 2.50, thinking_level: low }
@@ -115,6 +114,10 @@ models:
       label: Qwen 3.7 Max (Together), api_key_env: TOGETHER_API_KEY,
       base_url: https://api.together.ai/v1, stream: true,
       price_input_per_mtok: 2.5, price_cached_input_per_mtok: 0.50, price_output_per_mtok: 7.5, tier: mid }
+  - { id: Qwen/Qwen4-Max, provider: openai_compat,
+      label: Qwen4-Max (Together), api_key_env: TOGETHER_API_KEY,
+      base_url: https://api.together.ai/v1, stream: true,
+      price_input_per_mtok: 1.5, price_cached_input_per_mtok: 0.075, price_output_per_mtok: 4.5, tier: mid }
   # --- Added after the September 2026 edition. Prices verified 2026-10 at api.together.ai.
   # Endpoint requires streaming.
   - { id: Qwen/Qwen3.8-Flash, provider: openai_compat,
@@ -133,6 +136,16 @@ models:
       label: Inkling (Together), api_key_env: TOGETHER_API_KEY,
       base_url: https://api.together.ai/v1,
       price_input_per_mtok: 1.00, price_cached_input_per_mtok: 0.17, price_output_per_mtok: 4.05, tier: frontier, max_tokens: 32768 }
+  - { id: thinkingmachines/Inkling-2-Small, provider: openai_compat,
+      label: Inkling 2 Small (Together), api_key_env: TOGETHER_API_KEY,
+      base_url: https://api.together.ai/v1,
+      price_input_per_mtok: 0.30, price_cached_input_per_mtok: 0.03, price_output_per_mtok: 1.00, tier: economy, max_tokens: 32768 }
+  # Ergo is open-weight but not on Together; it runs on Bedrock's OpenAI-compatible endpoint through the
+  # global inference profile, priced at Bedrock's global rate (regional profiles cost 10% more).
+  - { id: global.amazon.ergo-1.0, provider: openai_compat,
+      label: Ergo (Bedrock), api_key_env: BEDROCK_API_KEY,
+      base_url: https://bedrock-runtime.us-east-2.amazonaws.com/openai/v1,
+      price_input_per_mtok: 1.00, price_cached_input_per_mtok: 0.03, price_output_per_mtok: 3.00, tier: frontier }
   # MiniMax-M2.7 is listed by Together but not serverless, so it can't be run.
   - { id: moonshotai/Kimi-K3, provider: openai_compat,
       label: Kimi K3 (Together), api_key_env: TOGETHER_API_KEY,

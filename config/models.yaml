@@ -1,4 +1,4 @@
-# Model matrix — 59 models, 15 developers.
+# Model matrix — 60 models, 16 developers.
 # NOTE: `provider` below is the API DIALECT the harness speaks (anthropic/openai/google/xai/
 # openai_compat), not the model's developer and not its host. Open-weight models are served by
 # Together.ai but built by Meta / DeepSeek / Alibaba; see the README model table.
@@ -140,6 +140,10 @@ models:
       label: Inkling 2 Small (Together), api_key_env: TOGETHER_API_KEY,
       base_url: https://api.together.ai/v1,
       price_input_per_mtok: 0.30, price_cached_input_per_mtok: 0.03, price_output_per_mtok: 1.00, tier: economy, max_tokens: 32768 }
+  - { id: stepfun-ai/Step-5, provider: openai_compat,
+      label: Step 5 (Together), api_key_env: TOGETHER_API_KEY,
+      base_url: https://api.together.ai/v1,
+      price_input_per_mtok: 1.00, price_cached_input_per_mtok: 0.10, price_output_per_mtok: 2.70, tier: frontier }
   # Ergo is open-weight but not on Together; it runs on Bedrock's OpenAI-compatible endpoint through the
   # global inference profile, priced at Bedrock's global rate (regional profiles cost 10% more).
   - { id: global.amazon.ergo-1.0, provider: openai_compat,

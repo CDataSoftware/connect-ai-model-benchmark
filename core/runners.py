@@ -155,8 +155,10 @@ def run_openai(model, mcp, prompt, condition, run_idx, api_key, turn_cap=15, rea
             u = resp.usage
             it = int(getattr(u, "input_tokens", 0) or 0); ot = int(getattr(u, "output_tokens", 0) or 0)
             cached = int(getattr(getattr(u, "input_tokens_details", None), "cached_tokens", 0) or 0)
+            cwrite = int(getattr(getattr(u, "input_tokens_details", None), "cache_write_tokens", 0) or 0)
             reason = int(getattr(getattr(u, "output_tokens_details", None), "reasoning_tokens", 0) or 0)
             rec["uncached_input"] += it - cached; rec["cached_input"] += cached
+            rec["cache_write_input"] = rec.get("cache_write_input", 0) + cwrite  # subset of uncached_input
             rec["output"] += ot; rec["reasoning"] += reason; rec["raw_total"] += int(getattr(u, "total_tokens", 0) or 0)
             fcalls = [item for item in resp.output if getattr(item, "type", None) == "function_call"]
             rec["stop_reason"] = getattr(resp, "status", None)

@@ -1,4 +1,4 @@
-# Model matrix — 60 models, 16 developers.
+# Model matrix — 61 models, 16 developers.
 # NOTE: `provider` below is the API DIALECT the harness speaks (anthropic/openai/google/xai/
 # openai_compat), not the model's developer and not its host. Open-weight models are served by
 # Together.ai but built by Meta / DeepSeek / Alibaba; see the README model table.
@@ -68,6 +68,7 @@ models:
   - { id: gpt-6.1-sol,           provider: openai, tier: frontier,    label: GPT-6.1 Sol,      price_input_per_mtok: 2.00,  price_cached_input_per_mtok: 0.10, price_output_per_mtok: 10.00, reasoning_effort: low }
   - { id: gpt-6.2-astra,         provider: openai, tier: frontier,    label: GPT-6.2 Astra,    price_input_per_mtok: 8.00,  price_cached_input_per_mtok: 0.40, price_output_per_mtok: 40.00, reasoning_effort: low }
   - { id: gpt-6.2-sol,           provider: openai, tier: frontier,    label: GPT-6.2 Sol,      price_input_per_mtok: 2.00,  price_cached_input_per_mtok: 0.10, price_output_per_mtok: 10.00, reasoning_effort: low }
+  - { id: gpt-6.3-astra,         provider: openai, tier: frontier,    label: GPT-6.3 Astra,    price_input_per_mtok: 8.00,  price_cached_input_per_mtok: 0.40, price_output_per_mtok: 40.00, reasoning_effort: low }
   # Gemini 3.8 Flash's price is introductory and doubles on 2027-01-01.
   - { id: gemini-3.8-flash,      provider: google, tier: mid,         label: Gemini 3.8 Flash, price_input_per_mtok: 0.75,  price_cached_input_per_mtok: 0.075, price_output_per_mtok: 3.75, thinking_level: low }
   - { id: gemini-4-argon,        provider: google, tier: frontier,    label: Gemini 4 Argon,   price_input_per_mtok: 4.00,  price_cached_input_per_mtok: 0.20, price_output_per_mtok: 20.00, thinking_level: low }

@@ -39,8 +39,9 @@ DISPATCH = {"anthropic": runners.run_anthropic, "openai": runners.run_openai,
 
 def cost(rec, m):
     ir = m["price_input_per_mtok"]; cr = m.get("price_cached_input_per_mtok", ir * 0.1); orr = m["price_output_per_mtok"]
+    wr = m.get("price_cache_write_per_mtok", ir); cw = rec.get("cache_write_input", 0)  # cw is part of uncached_input
     out = rec["output"] + (rec["reasoning"] if rec["provider"] == "google" else 0)  # gemini thoughts additive
-    return round((rec["uncached_input"] * ir + rec["cached_input"] * cr + out * orr) / 1e6, 6)
+    return round(((rec["uncached_input"] - cw) * ir + cw * wr + rec["cached_input"] * cr + out * orr) / 1e6, 6)
 
 def kwargs_for(m):
     if m["provider"] in ("openai", "xai"):
